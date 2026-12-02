@@ -2,6 +2,7 @@
    window.PUCKD_SNOW is a list of zones:
      "page"      -> snow behind the whole page (fixed to the screen)
      "<selector>" -> snow inside that section only, behind its content
+     { sel: "<selector>", density: 0.3, alpha: 0.6 } -> same, lighter
    One animation loop for all zones; zones off screen pause. Off for people
    who prefer reduced motion, paused while the tab is hidden. */
 (function () {
@@ -12,15 +13,17 @@
     const zones = [];
 
     function addZone(spec) {
-        const page = spec === 'page';
-        const host = page ? document.body : document.querySelector(spec);
+        const opts = typeof spec === 'string' ? { sel: spec } : spec;
+        const page = opts.sel === 'page';
+        const host = page ? document.body : document.querySelector(opts.sel);
         if (!host) return;
         const canvas = document.createElement('canvas');
         canvas.className = page ? 'puckd-snow' : 'puckd-snow in-section';
         if (host.id) canvas.classList.add('in-' + host.id);
         canvas.setAttribute('aria-hidden', 'true');
         host.appendChild(canvas);
-        const zone = { page, host, canvas, ctx: canvas.getContext('2d'), w: 0, h: 0, flakes: [], visible: true };
+        const zone = { page, host, canvas, ctx: canvas.getContext('2d'), w: 0, h: 0, flakes: [], visible: true,
+                       density: opts.density || 1, alpha: opts.alpha || 1 };
         zones.push(zone);
         resize(zone);
         if (!page) {
@@ -41,7 +44,7 @@
             drift: (Math.random() - 0.5) * 18,
             sway: Math.random() * Math.PI * 2,
             swaySpeed: 0.4 + Math.random() * 0.8,
-            alpha: 0.35 + Math.random() * 0.5
+            alpha: (0.35 + Math.random() * 0.5) * z.alpha
         };
     }
 
@@ -52,7 +55,8 @@
         z.canvas.width = Math.round(z.w * dpr);
         z.canvas.height = Math.round(z.h * dpr);
         z.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const target = z.w && z.h ? Math.round(Math.min(110, Math.max(25, (z.w * z.h) / 14000))) : 0;
+        const min = z.density < 1 ? 4 : 25;
+        const target = z.w && z.h ? Math.round(Math.min(110, Math.max(min, (z.w * z.h) / 14000 * z.density))) : 0;
         while (z.flakes.length < target) z.flakes.push(makeFlake(z, true));
         z.flakes.length = target;
     }
