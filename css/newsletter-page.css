@@ -12,11 +12,11 @@
   padding:clamp(48px, 6vw, 80px) 0 clamp(56px, 7vw, 88px);
   background:
     /* cyan top rule: solid slab that fades out across the band */
-    linear-gradient(90deg, var(--accent) 0 160px, rgba(34,195,232,.35) 160px, rgba(34,195,232,0) 70%) top left / 100% 3px no-repeat,
+    linear-gradient(90deg, var(--accent) 0 160px, rgba(var(--accent-rgb),.35) 160px, rgba(var(--accent-rgb),0) 70%) top left / 100% 3px no-repeat,
     /* faint diagonal stripes (homepage band pattern) */
-    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(34,195,232,.035) 14px 15px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(var(--accent-rgb),.035) 14px 15px),
     radial-gradient(820px 420px at 8% 0%, rgba(255,255,255,.06), transparent 65%),
-    radial-gradient(700px 520px at 92% 30%, rgba(34,195,232,.07), transparent 70%),
+    radial-gradient(700px 520px at 92% 30%, rgba(var(--accent-rgb),.07), transparent 70%),
     linear-gradient(180deg, #1D2530 0%, var(--ink-raised) 55%, var(--ink) 100%);
 }
 

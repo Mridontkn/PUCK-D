@@ -1,3 +1,24 @@
+/* ---------- seasonal theme ----------
+   "holiday" = Christmas colours + snow (css/holiday.css, js/snow.js).
+   Set to "" to switch back to the normal blue look.
+   Preview either look on any page with ?theme=holiday or ?theme=off. */
+const SITE_THEME = "holiday";
+
+(function applySiteTheme() {
+    const asked = new URLSearchParams(location.search).get("theme");
+    const theme = asked === "off" ? "" : (asked === "holiday" ? "holiday" : SITE_THEME);
+    if (theme !== "holiday") return;
+    document.documentElement.classList.add("theme-holiday");
+    const css = document.createElement("link");
+    css.rel = "stylesheet";
+    css.href = "css/holiday.css";
+    document.head.appendChild(css);
+    const snow = document.createElement("script");
+    snow.src = "js/snow.js";
+    snow.defer = true;
+    document.body.appendChild(snow);
+})();
+
 async function loadComponent(id, file) {
     const response = await fetch(file);
 

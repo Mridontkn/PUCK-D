@@ -10,13 +10,15 @@
   --text-2:#D6DBE3;   /* descriptions, summaries, bios */
   --accent:#22C3E8;
   --accent-2:#7FE9FF;
+  --accent-rgb:34,195,232;     /* same as --accent, for rgba() tints */
+  --accent-2-rgb:127,233,255;
 }
 
 *{margin:0;padding:0;box-sizing:border-box; border-radius:0 !important;}
 html{scroll-behavior:smooth;}
 body{
   background:
-    radial-gradient(1100px 520px at 88% -8%, rgba(34,195,232,.06), transparent 62%),
+    radial-gradient(1100px 520px at 88% -8%, rgba(var(--accent-rgb),.06), transparent 62%),
     radial-gradient(900px 600px at -12% 38%, rgba(140,160,190,.05), transparent 60%),
     var(--ink);
   color:var(--ice);
@@ -144,7 +146,7 @@ button, input, textarea, select{font-family:inherit;}
   top:-40%;
   width:60px;
   height:220%;
-  background:linear-gradient(180deg, var(--accent) 0%, rgba(34,195,232,0) 85%);
+  background:linear-gradient(180deg, var(--accent) 0%, rgba(var(--accent-rgb),0) 85%);
   opacity:.16;
   transform:skewX(-18deg);
   pointer-events:none;
@@ -275,7 +277,7 @@ nav.primary a:hover::after{width:100%;}
     background:linear-gradient(
         180deg,
         var(--accent) 0%,
-        rgba(34,195,232,0) 80%
+        rgba(var(--accent-rgb),0) 80%
     );
     opacity:.08;
     transform:translateX(30px) skewX(-18deg);
@@ -726,7 +728,7 @@ footer{padding:56px 0 36px;}
   letter-spacing:.1em;
   text-transform:uppercase;
   color:var(--accent);
-  background:rgba(34,195,232,.12);
+  background:rgba(var(--accent-rgb),.12);
   padding:4px 9px;
   margin-bottom:10px;
 }
@@ -1567,7 +1569,7 @@ footer{padding:56px 0 36px;}
   position:absolute;
   top:-30%; right:8%;
   width:80px; height:200%;
-  background:linear-gradient(180deg,var(--accent) 0%,rgba(34,195,232,0) 80%);
+  background:linear-gradient(180deg,var(--accent) 0%,rgba(var(--accent-rgb),0) 80%);
   opacity:.08;
   transform:skewX(-18deg);
   pointer-events:none;
@@ -1577,7 +1579,7 @@ footer{padding:56px 0 36px;}
   position:absolute;
   top:-20%; right:18%;
   width:36px; height:180%;
-  background:linear-gradient(180deg,var(--accent) 0%,rgba(34,195,232,0) 70%);
+  background:linear-gradient(180deg,var(--accent) 0%,rgba(var(--accent-rgb),0) 70%);
   opacity:.05;
   transform:skewX(-18deg);
   pointer-events:none;
@@ -2265,8 +2267,8 @@ body.home .newsletter::before{
       -45deg,
       transparent,
       transparent 14px,
-      rgba(34,195,232,.03) 14px,
-      rgba(34,195,232,.03) 15px
+      rgba(var(--accent-rgb),.03) 14px,
+      rgba(var(--accent-rgb),.03) 15px
     );
   pointer-events:none;
 }
@@ -2378,7 +2380,7 @@ body.home .newsletter .wrap{
 .ticker-label .live-dot{ background:var(--ink); animation:none; opacity:.85; }
 
 /* ---------- search polish ---------- */
-.search-result mark{ background:rgba(34,195,232,.22); color:var(--accent-2); padding:0 1px; }
+.search-result mark{ background:rgba(var(--accent-rgb),.22); color:var(--accent-2); padding:0 1px; }
 .search-result.active{ background:var(--ink-raised-2); box-shadow:inset 3px 0 0 var(--accent); }
 .search-hint{
   padding:8px 14px;
@@ -2488,7 +2490,7 @@ body.home .newsletter .wrap{
   width:100%; height:100%; min-height:130px; aspect-ratio:16/9;
   display:flex; align-items:center; justify-content:center;
   background:
-    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(34,195,232,.05) 14px 15px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(var(--accent-rgb),.05) 14px 15px),
     var(--ink-raised-2);
   font-family:'Anton',sans-serif; font-size:26px; color:var(--line);
 }
@@ -2879,7 +2881,7 @@ body.home .newsletter{ border-bottom:none; }
   transform:skewX(var(--skew)); pointer-events:none;
 }
 .standings::before{ right:16%; width:150px; background:linear-gradient(180deg, rgba(255,255,255,.06), transparent 70%); }
-.standings::after{ right:9%; width:48px; background:linear-gradient(180deg, rgba(34,195,232,.12), transparent 70%); }
+.standings::after{ right:9%; width:48px; background:linear-gradient(180deg, rgba(var(--accent-rgb),.12), transparent 70%); }
 .standings-head{
   display:flex; justify-content:space-between; align-items:flex-end;
   gap:20px 32px; flex-wrap:wrap; margin-bottom:34px;

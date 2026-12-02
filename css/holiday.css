@@ -1,0 +1,58 @@
+/* ============================================================
+   PUCK'D — Holiday theme (Christmas)
+   Loaded only when SITE_THEME = "holiday" in navbar.js.
+   Swaps the blue accent for red/green; backgrounds stay as they are.
+   To switch back: set SITE_THEME = "" in navbar.js. Nothing else to undo.
+   ============================================================ */
+
+html.theme-holiday{
+  --accent:#E5383B;            /* holly red (replaces the ice blue) */
+  --accent-2:#FF8E8E;          /* lighter red for hovers and highlights */
+  --accent-rgb:229,56,59;
+  --accent-2-rgb:255,142,142;
+  --holly:#2FBF71;             /* evergreen */
+  --holly-rgb:47,191,113;
+  --live:#2FBF71;              /* "Live" goes green so it doesn't blend into the red accent */
+}
+
+/* A soft green glow opposite the red one in the page background */
+html.theme-holiday body{
+  background:
+    radial-gradient(1100px 520px at 88% -8%, rgba(var(--accent-rgb),.07), transparent 62%),
+    radial-gradient(900px 600px at -12% 38%, rgba(var(--holly-rgb),.06), transparent 60%),
+    var(--ink);
+}
+
+/* Logo: the blue "P" turns red */
+html.theme-holiday .brand img.mark,
+html.theme-holiday .nlp-issue-logo img{
+  filter:hue-rotate(160deg) saturate(1.35) brightness(.95);
+}
+
+/* Candy-cane stripe under the header */
+html.theme-holiday #navbar > header{
+  background:
+    repeating-linear-gradient(-45deg, var(--accent) 0 10px, #F4F1EA 10px 20px) left bottom / 100% 3px no-repeat,
+    linear-gradient(180deg, rgba(19,25,34,.98) 0%, rgba(15,20,28,.97) 100%);
+}
+/* Second header slash in green */
+html.theme-holiday #navbar > header::after{
+  background:linear-gradient(180deg, var(--holly) 0%, rgba(var(--holly-rgb),0) 85%);
+  opacity:.14;
+}
+
+/* Live pulse matches the green live colour */
+@keyframes holiday-live-pulse{
+  0%{ box-shadow:0 0 0 0 rgba(var(--holly-rgb),.55); }
+  70%{ box-shadow:0 0 0 6px rgba(var(--holly-rgb),0); }
+  100%{ box-shadow:0 0 0 0 rgba(var(--holly-rgb),0); }
+}
+html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
+
+/* Snow (drawn by js/snow.js). Sits above the page but never blocks clicks. */
+#puckd-snow{
+  position:fixed; inset:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  z-index:40;
+}

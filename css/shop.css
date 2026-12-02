@@ -11,7 +11,7 @@
   padding: clamp(36px, 7vw, 76px);
   border: 1px solid var(--line);
   background:
-    radial-gradient(ellipse at 86% 20%, rgba(34, 195, 232, .16), transparent 42%),
+    radial-gradient(ellipse at 86% 20%, rgba(var(--accent-rgb),.16), transparent 42%),
     linear-gradient(135deg, var(--ink-raised), #151d27);
 }
 
@@ -21,7 +21,7 @@
   bottom: -180px;
   width: 360px;
   height: 360px;
-  border: 1px solid rgba(127, 233, 255, .16);
+  border: 1px solid rgba(var(--accent-2-rgb),.16);
   content: "";
   transform: rotate(35deg);
   pointer-events: none;
@@ -351,7 +351,7 @@
   overflow: hidden;
   place-items: center;
   background:
-    radial-gradient(ellipse at 50% 45%, rgba(34, 195, 232, .08), transparent 60%),
+    radial-gradient(ellipse at 50% 45%, rgba(var(--accent-rgb),.08), transparent 60%),
     #151c26;
 }
 
@@ -530,7 +530,7 @@
 .test-mode-note {
   padding: 12px;
   border-left: 2px solid var(--accent);
-  background: rgba(34, 195, 232, .06);
+  background: rgba(var(--accent-rgb),.06);
   color: var(--slate);
   font-size: 11px;
   line-height: 1.6;
