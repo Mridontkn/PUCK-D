@@ -51,19 +51,19 @@ html.theme-holiday .reading-progress{ background:linear-gradient(90deg, var(--ac
 html.theme-holiday #navbar > header{
   background:
     repeating-linear-gradient(-45deg, var(--hat) 0 10px, var(--cream) 10px 20px) left bottom / 100% 3px no-repeat,
-    linear-gradient(180deg, rgba(19,25,34,.98) 0%, rgba(15,20,28,.97) 100%);
+    linear-gradient(180deg, rgba(19,25,34,.84) 0%, rgba(15,20,28,.82) 100%);  /* see-through so snow shows faintly */
 }
 html.theme-holiday #navbar > header::after{
   background:linear-gradient(180deg, var(--holly) 0%, rgba(var(--holly-rgb),0) 85%);
   opacity:.14;
 }
 
-/* ---------- homepage hero: candy-cane divider with string lights ----------
+/* ---------- homepage hero: string lights on the divider ----------
    The divider still grows top-to-bottom on load; the bulbs then light
    one by one down the line and settle into a slow, soft twinkle. */
 html.theme-holiday body.variant-b .hero-grid > div:first-child::after{
-  width:4px;
-  background:repeating-linear-gradient(180deg, var(--hat) 0 12px, var(--cream) 12px 20px);
+  width:2px;
+  background:rgba(246,234,215,.28);      /* the light-string wire */
 }
 .hero-lights{
   position:absolute; top:0; bottom:0; right:-6px; width:16px;
@@ -71,13 +71,13 @@ html.theme-holiday body.variant-b .hero-grid > div:first-child::after{
   pointer-events:none; z-index:3;
 }
 html.theme-holiday .hero-lights i{
-  display:block; width:7px; height:9px;
+  display:block; width:9px; height:12px;
   border-radius:45% 45% 50% 50% !important;
   background:var(--c);
   opacity:0;
-  transform:translateX(var(--x, -5px)) scale(.4);
+  transform:translateX(var(--x, -6px)) scale(.4);
 }
-.hero-lights i:nth-child(even){ --x:5px; }
+.hero-lights i:nth-child(even){ --x:6px; }
 .hero-lights i:nth-child(4n+1){ --c:#F84848; }
 .hero-lights i:nth-child(4n+2){ --c:#12B100; }
 .hero-lights i:nth-child(4n+3){ --c:#F5C542; }
@@ -89,11 +89,11 @@ html.theme-holiday .hero.ready .hero-lights i{
 }
 @keyframes holiday-bulb-on{
   from{ opacity:0; transform:translateX(var(--x)) scale(.4); box-shadow:0 0 0 0 var(--c); }
-  to  { opacity:.8; transform:translateX(var(--x)) scale(1); box-shadow:0 0 4px 0 var(--c); }
+  to  { opacity:1; transform:translateX(var(--x)) scale(1); box-shadow:0 0 10px 2px var(--c); }
 }
 @keyframes holiday-twinkle{
-  0%, 100%{ opacity:.8;  transform:translateX(var(--x)) scale(1); box-shadow:0 0 4px 0 var(--c); }
-  50%     { opacity:.45; transform:translateX(var(--x)) scale(1); box-shadow:0 0 1px 0 var(--c); }
+  0%, 100%{ opacity:1;   transform:translateX(var(--x)) scale(1); box-shadow:0 0 10px 2px var(--c); }
+  50%     { opacity:.55; transform:translateX(var(--x)) scale(1); box-shadow:0 0 3px 0 var(--c); }
 }
 @media (max-width:768px){
   .hero-lights{ display:none; }          /* the divider is hidden on phones too */
@@ -131,8 +131,6 @@ html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
    cards, images, header and text panels keep their own backgrounds. */
 html.theme-holiday body.variant-b .hero,
 html.theme-holiday .scores-strip,
-html.theme-holiday .leaders,
-html.theme-holiday .night,
 html.theme-holiday body.home .newsletter,
 html.theme-holiday .article-content{
   background:transparent;
