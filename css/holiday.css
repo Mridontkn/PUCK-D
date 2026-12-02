@@ -130,7 +130,6 @@ html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
    which would hide the snow. Let them show the page background instead;
    cards, images, header and text panels keep their own backgrounds. */
 html.theme-holiday body.variant-b .hero,
-html.theme-holiday .scores-strip,
 html.theme-holiday body.home .newsletter,
 html.theme-holiday .article-content{
   background:transparent;
@@ -145,3 +144,7 @@ html.theme-holiday .article-content{
   pointer-events:none;
   z-index:-1;
 }
+
+/* Scores strip: solid, so snow doesn't drift between the game cards */
+html.theme-holiday .scores-strip,
+html.theme-holiday body.home .scores-strip{ background:#10151C; }   /* same shade as before, just opaque */
