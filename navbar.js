@@ -23,22 +23,23 @@ const SITE_THEME = "holiday";
     css.rel = "stylesheet";
     css.href = "css/holiday.css";
     document.head.appendChild(css);
-    // Snow: whole page on About and Sweet 16; only the top hero on the homepage;
-    // none on reading-heavy pages (articles, newsletter, shop...).
+    // Snow zones (see js/snow.js): whole page on About and Sweet 16; the hero and
+    // Standings on the homepage; the footer on every page. Reading-heavy pages
+    // (articles, newsletter, shop...) only get it in the footer.
     const page = (location.pathname.split("/").pop() || "index").toLowerCase().replace(/\.html$/, "");
-    const SNOW_PAGES = { about: "full", "power-rankings": "full", index: "hero" };
-    window.PUCKD_SNOW = SNOW_PAGES[page] || "";
-    if (window.PUCKD_SNOW) {
-        const snow = document.createElement("script");
-        snow.src = "js/snow.js";
-        snow.defer = true;
-        document.body.appendChild(snow);
-    }
+    const SNOW_ZONES = { about: ["page"], "power-rankings": ["page"], index: ["#hero", "#standings"] };
+    const zones = SNOW_ZONES[page] || [];
+    window.PUCKD_SNOW = zones.includes("page") ? zones : zones.concat("#footer > footer");
 })();
 
 // Holiday extras: Santa-hat logo, and string lights on the homepage hero divider.
 function decorateHoliday() {
     if (window.PUCKD_THEME !== "holiday") return;
+    if (window.PUCKD_SNOW && window.PUCKD_SNOW.length) {
+        const snow = document.createElement("script");
+        snow.src = "js/snow.js";
+        document.body.appendChild(snow);
+    }
     document.querySelectorAll('img[src="logo.png"]').forEach(img => { img.src = "logo-holiday.png"; });
     const heroCol = document.querySelector("body.variant-b .hero-grid > div:first-child");
     if (heroCol && !heroCol.querySelector(".hero-lights")) {
