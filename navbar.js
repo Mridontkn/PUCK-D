@@ -7,6 +7,7 @@ const SITE_THEME = "holiday";
 (function applySiteTheme() {
     const asked = new URLSearchParams(location.search).get("theme");
     const theme = asked === "off" ? "" : (asked === "holiday" ? "holiday" : SITE_THEME);
+    window.PUCKD_THEME = theme;
     if (theme !== "holiday") return;
     document.documentElement.classList.add("theme-holiday");
     const css = document.createElement("link");
@@ -18,6 +19,25 @@ const SITE_THEME = "holiday";
     snow.defer = true;
     document.body.appendChild(snow);
 })();
+
+// Holiday extras that need the header in the page: Santa-hat logo and string lights.
+function decorateHoliday() {
+    if (window.PUCKD_THEME !== "holiday") return;
+    document.querySelectorAll('img[src="logo.png"]').forEach(img => { img.src = "logo-holiday.png"; });
+    const header = document.querySelector("#navbar > header");
+    if (header && !header.querySelector(".holiday-lights")) {
+        const lights = document.createElement("div");
+        lights.className = "holiday-lights";
+        lights.setAttribute("aria-hidden", "true");
+        for (let i = 0; i < 36; i++) {
+            const bulb = document.createElement("i");
+            bulb.style.setProperty("--d", (-Math.random() * 3).toFixed(2) + "s");
+            bulb.style.setProperty("--t", (1.6 + Math.random() * 1.8).toFixed(2) + "s");
+            lights.appendChild(bulb);
+        }
+        header.appendChild(lights);
+    }
+}
 
 async function loadComponent(id, file) {
     const response = await fetch(file);
@@ -34,6 +54,7 @@ async function loadComponent(id, file) {
     await loadComponent("ticker", "ticker.html");
     await loadComponent("navbar", "navbar.html");
     await loadComponent("footer", "footer.html");
+    decorateHoliday();
 
     // Reveal the page once the header is in and fonts are ready (don't wait long for fonts)
     const fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
