@@ -138,6 +138,7 @@ html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
 }
 html.theme-holiday #hero,
 html.theme-holiday #standings,
+html.theme-holiday section.newsletter,
 html.theme-holiday #footer > footer{ position:relative; isolation:isolate; }
 .puckd-snow.in-section{ position:absolute; }
 /* Hero snow fades out toward its bottom edge */

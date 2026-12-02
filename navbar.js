@@ -23,13 +23,13 @@ const SITE_THEME = "holiday";
     css.rel = "stylesheet";
     css.href = "css/holiday.css";
     document.head.appendChild(css);
-    // Snow zones (see js/snow.js): whole page on About and Sweet 16; the hero and
-    // Standings on the homepage; the footer on every page. Reading-heavy pages
-    // (articles, newsletter, shop...) only get it in the footer.
+    // Snow zones (see js/snow.js): whole page on About, Sweet 16 and Shop; the hero and
+    // Standings on the homepage; the "Never Miss A Shift." sign-up block and the
+    // footer on every page that has them. Reading-heavy pages get nothing else.
     const page = (location.pathname.split("/").pop() || "index").toLowerCase().replace(/\.html$/, "");
-    const SNOW_ZONES = { about: ["page"], "power-rankings": ["page"], index: ["#hero", "#standings"] };
+    const SNOW_ZONES = { about: ["page"], "power-rankings": ["page"], shop: ["page"], index: ["#hero", "#standings"] };
     const zones = SNOW_ZONES[page] || [];
-    window.PUCKD_SNOW = zones.includes("page") ? zones : zones.concat("#footer > footer");
+    window.PUCKD_SNOW = zones.includes("page") ? zones : zones.concat("section.newsletter", "#footer > footer");
 })();
 
 // Holiday extras: Santa-hat logo, and string lights on the homepage hero divider.
