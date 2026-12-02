@@ -27,15 +27,14 @@ html.theme-holiday body{
     var(--ink);
 }
 
-/* ---------- green accents ---------- */
+/* ---------- accents: red leads, green alternates ----------
+   Red (--accent) stays the main colour everywhere. Green picks out
+   every other section heading and a few highlights. */
 html.theme-holiday .wordmark .apostrophe{ color:var(--holly-2); }
-html.theme-holiday .bc-title::before,                       /* section heading slashes */
-html.theme-holiday .pb-chip::before,
-html.theme-holiday .home .article-body .tag::before,        /* card category ticks */
-html.theme-holiday .article-tag::before,
-html.theme-holiday body.variant-b .hero-grid > div:first-child::after,  /* hero divider */
-html.theme-holiday #navbar nav.primary a::after,            /* nav underline */
-html.theme-holiday #navbar .mobile-menu a::before{
+html.theme-holiday .sidebar-block .bc-title::before,        /* Recent News */
+html.theme-holiday #leadersTitle::before,                   /* Scoring Leaders */
+html.theme-holiday #lineup-title::before,                   /* About: The Lineup */
+html.theme-holiday #nlpLineupTitle::before{                 /* Newsletter: What You Get */
   background:var(--holly);
 }
 html.theme-holiday .hero-cta{ color:var(--holly-2); }
@@ -47,7 +46,8 @@ html.theme-holiday #navbar .subscribe-btn{
 html.theme-holiday #navbar .subscribe-btn:hover{ background-position:0 0; color:var(--ice); }
 html.theme-holiday .reading-progress{ background:linear-gradient(90deg, var(--accent), var(--holly)); }
 
-/* ---------- header: candy-cane stripe + green slash ---------- */
+/* ---------- header: candy-cane stripe + green slash ----------
+   (delete this block to drop the stripe from the nav) */
 html.theme-holiday #navbar > header{
   background:
     repeating-linear-gradient(-45deg, var(--hat) 0 10px, var(--cream) 10px 20px) left bottom / 100% 3px no-repeat,
@@ -55,39 +55,48 @@ html.theme-holiday #navbar > header{
 }
 html.theme-holiday #navbar > header::after{
   background:linear-gradient(180deg, var(--holly) 0%, rgba(var(--holly-rgb),0) 85%);
-  opacity:.18;
+  opacity:.14;
 }
 
-/* ---------- string lights along the bottom of the header ---------- */
-.holiday-lights{
-  position:absolute; left:0; right:0; bottom:5px; height:12px;
-  display:flex; justify-content:space-around; align-items:flex-start;
-  pointer-events:none; z-index:1;
+/* ---------- homepage hero: candy-cane divider with string lights ----------
+   The divider still grows top-to-bottom on load; the bulbs then light
+   one by one down the line and settle into a slow, soft twinkle. */
+html.theme-holiday body.variant-b .hero-grid > div:first-child::after{
+  width:4px;
+  background:repeating-linear-gradient(180deg, var(--hat) 0 12px, var(--cream) 12px 20px);
 }
-.holiday-lights::before{                 /* the wire */
-  content:''; position:absolute; left:0; right:0; top:2px; height:1px;
-  background:rgba(246,234,215,.18);
+.hero-lights{
+  position:absolute; top:0; bottom:0; right:-6px; width:16px;
+  display:flex; flex-direction:column; justify-content:space-around; align-items:center;
+  pointer-events:none; z-index:3;
 }
-html.theme-holiday .holiday-lights i{
-  position:relative; display:block;
-  width:6px; height:8px; margin-top:2px;
-  border-radius:50% 50% 45% 45% !important;
+html.theme-holiday .hero-lights i{
+  display:block; width:7px; height:9px;
+  border-radius:45% 45% 50% 50% !important;
   background:var(--c);
-  box-shadow:0 0 6px 1px var(--c);
-  opacity:.35;
-  animation:holiday-twinkle var(--t, 2.4s) ease-in-out var(--d, 0s) infinite;
+  opacity:0;
+  transform:translateX(var(--x, -5px)) scale(.4);
 }
-.holiday-lights i:nth-child(4n+1){ --c:#F84848; }
-.holiday-lights i:nth-child(4n+2){ --c:#12B100; }
-.holiday-lights i:nth-child(4n+3){ --c:#F5C542; }
-.holiday-lights i:nth-child(4n+4){ --c:#F6EAD7; }
-.holiday-lights i:nth-child(even){ margin-top:4px; }
+.hero-lights i:nth-child(even){ --x:5px; }
+.hero-lights i:nth-child(4n+1){ --c:#F84848; }
+.hero-lights i:nth-child(4n+2){ --c:#12B100; }
+.hero-lights i:nth-child(4n+3){ --c:#F5C542; }
+.hero-lights i:nth-child(4n+4){ --c:#F6EAD7; }
+html.theme-holiday .hero.ready .hero-lights i{
+  animation:
+    holiday-bulb-on .4s var(--ease-out) calc(.35s + var(--i) * 45ms) both,
+    holiday-twinkle var(--t, 3s) ease-in-out calc(1.6s + var(--d, 0s)) infinite;
+}
+@keyframes holiday-bulb-on{
+  from{ opacity:0; transform:translateX(var(--x)) scale(.4); box-shadow:0 0 0 0 var(--c); }
+  to  { opacity:.8; transform:translateX(var(--x)) scale(1); box-shadow:0 0 4px 0 var(--c); }
+}
 @keyframes holiday-twinkle{
-  0%, 100%{ opacity:.3; box-shadow:0 0 2px 0 var(--c); }
-  50%{ opacity:1; box-shadow:0 0 9px 2px var(--c); }
+  0%, 100%{ opacity:.8;  transform:translateX(var(--x)) scale(1); box-shadow:0 0 4px 0 var(--c); }
+  50%     { opacity:.45; transform:translateX(var(--x)) scale(1); box-shadow:0 0 1px 0 var(--c); }
 }
-@media (max-width:640px){
-  html.theme-holiday .holiday-lights i:nth-child(n+19){ display:none; }
+@media (max-width:768px){
+  .hero-lights{ display:none; }          /* the divider is hidden on phones too */
 }
 
 /* ---------- logo jingle: once on load, again on hover ---------- */
@@ -113,7 +122,7 @@ html.theme-holiday .brand:hover img.mark{ animation:holiday-jingle .9s ease-in-o
 html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
 
 @media (prefers-reduced-motion: reduce){
-  html.theme-holiday .holiday-lights i{ animation:none; opacity:.8; }
+  html.theme-holiday .hero .hero-lights i{ animation:none; opacity:.8; transform:translateX(var(--x)); }
   html.theme-holiday .brand img.mark{ animation:none; }
 }
 

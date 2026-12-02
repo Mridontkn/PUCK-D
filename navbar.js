@@ -10,6 +10,15 @@ const SITE_THEME = "holiday";
     window.PUCKD_THEME = theme;
     if (theme !== "holiday") return;
     document.documentElement.classList.add("theme-holiday");
+    // Browser-tab icon (favicon) and home-screen icon
+    document.querySelectorAll('link[rel="icon"], link[rel="apple-touch-icon"]').forEach(l => { l.href = "/favicon-holiday.png"; });
+    if (!document.querySelector('link[rel="icon"]')) {
+        const icon = document.createElement("link");
+        icon.rel = "icon";
+        icon.type = "image/png";
+        icon.href = "/favicon-holiday.png";
+        document.head.appendChild(icon);
+    }
     const css = document.createElement("link");
     css.rel = "stylesheet";
     css.href = "css/holiday.css";
@@ -20,22 +29,23 @@ const SITE_THEME = "holiday";
     document.body.appendChild(snow);
 })();
 
-// Holiday extras that need the header in the page: Santa-hat logo and string lights.
+// Holiday extras: Santa-hat logo, and string lights on the homepage hero divider.
 function decorateHoliday() {
     if (window.PUCKD_THEME !== "holiday") return;
     document.querySelectorAll('img[src="logo.png"]').forEach(img => { img.src = "logo-holiday.png"; });
-    const header = document.querySelector("#navbar > header");
-    if (header && !header.querySelector(".holiday-lights")) {
+    const heroCol = document.querySelector("body.variant-b .hero-grid > div:first-child");
+    if (heroCol && !heroCol.querySelector(".hero-lights")) {
         const lights = document.createElement("div");
-        lights.className = "holiday-lights";
+        lights.className = "hero-lights";
         lights.setAttribute("aria-hidden", "true");
-        for (let i = 0; i < 36; i++) {
+        for (let i = 0; i < 14; i++) {
             const bulb = document.createElement("i");
-            bulb.style.setProperty("--d", (-Math.random() * 3).toFixed(2) + "s");
-            bulb.style.setProperty("--t", (1.6 + Math.random() * 1.8).toFixed(2) + "s");
+            bulb.style.setProperty("--i", i);
+            bulb.style.setProperty("--d", (Math.random() * 2.5).toFixed(2) + "s");
+            bulb.style.setProperty("--t", (2.6 + Math.random() * 1.6).toFixed(2) + "s");
             lights.appendChild(bulb);
         }
-        header.appendChild(lights);
+        heroCol.appendChild(lights);
     }
 }
 
