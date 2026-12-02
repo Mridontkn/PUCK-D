@@ -23,10 +23,17 @@ const SITE_THEME = "holiday";
     css.rel = "stylesheet";
     css.href = "css/holiday.css";
     document.head.appendChild(css);
-    const snow = document.createElement("script");
-    snow.src = "js/snow.js";
-    snow.defer = true;
-    document.body.appendChild(snow);
+    // Snow: whole page on About and Sweet 16; only the top hero on the homepage;
+    // none on reading-heavy pages (articles, newsletter, shop...).
+    const page = (location.pathname.split("/").pop() || "index").toLowerCase().replace(/\.html$/, "");
+    const SNOW_PAGES = { about: "full", "power-rankings": "full", index: "hero" };
+    window.PUCKD_SNOW = SNOW_PAGES[page] || "";
+    if (window.PUCKD_SNOW) {
+        const snow = document.createElement("script");
+        snow.src = "js/snow.js";
+        snow.defer = true;
+        document.body.appendChild(snow);
+    }
 })();
 
 // Holiday extras: Santa-hat logo, and string lights on the homepage hero divider.

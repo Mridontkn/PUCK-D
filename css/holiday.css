@@ -129,9 +129,7 @@ html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
 /* Full-width page sections normally paint the page colour over everything,
    which would hide the snow. Let them show the page background instead;
    cards, images, header and text panels keep their own backgrounds. */
-html.theme-holiday body.variant-b .hero,
-html.theme-holiday body.home .newsletter,
-html.theme-holiday .article-content{
+html.theme-holiday body.variant-b .hero{
   background:transparent;
 }
 
@@ -143,6 +141,13 @@ html.theme-holiday .article-content{
   width:100%; height:100%;
   pointer-events:none;
   z-index:-1;
+}
+/* Homepage: snow only in the top hero, fading out toward its bottom edge */
+html.theme-holiday #hero{ position:relative; }
+#puckd-snow.in-hero{
+  position:absolute;
+  -webkit-mask-image:linear-gradient(180deg, #000 70%, transparent 100%);
+          mask-image:linear-gradient(180deg, #000 70%, transparent 100%);
 }
 
 /* Scores strip: solid, so snow doesn't drift between the game cards */
