@@ -50,8 +50,12 @@
 
     function resize(z) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        z.w = z.page ? window.innerWidth : z.host.clientWidth;
-        z.h = z.page ? window.innerHeight : z.host.clientHeight;
+        z.w = z.page
+            ? Math.max(document.documentElement.scrollWidth, document.body.scrollWidth, window.innerWidth)
+            : z.host.clientWidth;
+        z.h = z.page
+            ? Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)
+            : z.host.clientHeight;
         z.canvas.width = Math.round(z.w * dpr);
         z.canvas.height = Math.round(z.h * dpr);
         z.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -92,6 +96,12 @@
         if (running) { last = 0; requestAnimationFrame(frame); }
     });
     window.addEventListener('resize', () => zones.forEach(resize), { passive: true });
+    if (window.ResizeObserver) {
+        const documentResizeObserver = new ResizeObserver(() => {
+            zones.filter(zone => zone.page).forEach(resize);
+        });
+        documentResizeObserver.observe(document.body);
+    }
 
     (window.PUCKD_SNOW || ['page']).forEach(addZone);
     requestAnimationFrame(frame);

@@ -2870,18 +2870,9 @@ body.home .newsletter{ border-bottom:none; }
   display:none;
   position:relative; overflow:hidden; isolation:isolate;
   padding:clamp(64px, 8vw, 104px) 0 clamp(72px, 8vw, 112px);
-  background:
-    radial-gradient(900px 420px at 10% 0%, rgba(255,255,255,.05), transparent 62%),
-    linear-gradient(180deg, var(--ink-raised) 0%, var(--ink) 100%);
+  background:transparent;
 }
 .standings.has-data{ display:block; }
-.standings::before,
-.standings::after{
-  content:''; position:absolute; top:-25%; height:160%; z-index:-1;
-  transform:skewX(var(--skew)); pointer-events:none;
-}
-.standings::before{ right:16%; width:150px; background:linear-gradient(180deg, rgba(255,255,255,.06), transparent 70%); }
-.standings::after{ right:9%; width:48px; background:linear-gradient(180deg, rgba(var(--accent-rgb),.12), transparent 70%); }
 .standings-head{
   display:flex; justify-content:space-between; align-items:flex-end;
   gap:20px 32px; flex-wrap:wrap; margin-bottom:34px;

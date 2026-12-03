@@ -1,0 +1,20 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../../../Downloads/PUCKD-shop-files-only/PUCKD-shop-files/assets"
+		},
+		{
+			"path": "../../../../../Downloads/PUCKD-shop-files-only/PUCKD-shop-files/css"
+		},
+		{
+			"path": "../../../../../Downloads/PUCKD-shop-files-only/PUCKD-shop-files/js"
+		},
+		{
+			"path": "../../../../../Downloads/PUCKD-shop-files-only/PUCKD-shop-files/supabase"
+		}
+	],
+	"settings": {}
+}

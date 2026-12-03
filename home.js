@@ -9,6 +9,22 @@
     const NEW_WINDOW_MS = 72 * 3600 * 1000;   // first-time visitors: last 3 days are "new"
     const NHL = feed => `/.netlify/functions/nhl?feed=${feed}`;
 
+    async function nhlFetch(feed, date) {
+        const primary = NHL(feed) + (date ? `&date=${encodeURIComponent(date)}` : '');
+        let res = await fetch(primary);
+        if (res.ok) return res;
+
+        // VS Code Live Preview uses port 3000 and does not run Netlify Functions.
+        // The included local dev server runs the same NHL proxy on port 8080.
+        if (res.status === 404 && (location.hostname === '127.0.0.1' || location.hostname === 'localhost')) {
+            const fallback = `http://127.0.0.1:8080/.netlify/functions/nhl?feed=${encodeURIComponent(feed)}`
+                + (date ? `&date=${encodeURIComponent(date)}` : '');
+            res = await fetch(fallback);
+            if (res.ok) return res;
+        }
+        throw new Error(res.status);
+    }
+
     const state = {
         stories: [],      // everything except the hero
         filter: 'All',
@@ -298,7 +314,7 @@
 
     async function loadScores() {
         try {
-            const res = await fetch(NHL('score'));
+            const res = await nhlFetch('score');
             if (!res.ok) throw new Error(res.status);
             const data = await res.json();
             const games = data.games || [];
@@ -481,8 +497,8 @@
 
     function loadStandings() {
         if (state.standingsLoading) return state.standingsLoading;
-        state.standingsLoading = fetch(NHL('standings'))
-            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        state.standingsLoading = nhlFetch('standings')
+            .then(r => r.json())
             .then(data => {
                 state.standings = data.standings || [];
                 $('standings').classList.add('has-data');
@@ -628,8 +644,8 @@
 
     function loadLeaderGroup(group) {
         if (state.ld[group] || state.ldLoading[group]) return state.ldLoading[group];
-        state.ldLoading[group] = fetch(NHL(LD_GROUPS[group].feed))
-            .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        state.ldLoading[group] = nhlFetch(LD_GROUPS[group].feed)
+            .then(r => r.json())
             .then(data => {
                 state.ld[group] = data;
                 if (group === 'skaters' && (data.points || []).length) $('leaders').classList.add('has-data');
@@ -752,8 +768,7 @@
             }
             if (!today.prevDate || !/^\d{4}-\d{2}-\d{2}$/.test(today.prevDate)) return;
             if (!prevSlate) {
-                const res = await fetch(NHL('score') + '&date=' + today.prevDate);
-                if (!res.ok) throw new Error(res.status);
+                const res = await nhlFetch('score', today.prevDate);
                 prevSlate = await res.json();
             }
             const finals = (prevSlate.games || []).filter(isFinal);

@@ -131,10 +131,13 @@ html.theme-holiday .live-dot{ animation-name:holiday-live-pulse; }
    Section snow sits on top of that section's own background but behind its
    content: the section becomes its own layer (isolation) so z-index:-1 stays inside it. */
 .puckd-snow{
-  position:fixed; inset:0;
+  position:absolute; inset:0;
   width:100%; height:100%;
   pointer-events:none;
-  z-index:-1;
+  z-index:1;
+}
+html.theme-holiday body{
+  position:relative;
 }
 html.theme-holiday #hero,
 html.theme-holiday #standings,
@@ -153,8 +156,29 @@ html.theme-holiday #navbar > header{ isolation:isolate; }   /* already sticky */
 html.theme-holiday .scores-strip,
 html.theme-holiday body.home .scores-strip{ background:#10151C; }   /* same shade as before, just opaque */
 
-/* Footer snow fades in from the top instead of starting at a hard edge */
-#footer .puckd-snow{
-  -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 30%);
-          mask-image:linear-gradient(180deg, transparent 0, #000 30%);
+/* Keep the page-wide snowfall continuous through every section and into the footer. */
+html.theme-holiday body.home .puckd-snow:not(.in-section){
+  z-index:1;
+  opacity:.72;
+}
+
+html.theme-holiday #footer > footer{
+  overflow:hidden;
+}
+
+html.theme-holiday #footer > footer::after{
+  content:'';
+  position:absolute;
+  left:-2%;
+  bottom:-18px;
+  width:104%;
+  height:38px;
+  background:
+    radial-gradient(ellipse at 8% 100%, rgba(255,255,255,.28) 0 28%, transparent 29%),
+    radial-gradient(ellipse at 24% 100%, rgba(255,255,255,.22) 0 30%, transparent 31%),
+    radial-gradient(ellipse at 42% 100%, rgba(255,255,255,.30) 0 29%, transparent 30%),
+    radial-gradient(ellipse at 62% 100%, rgba(255,255,255,.24) 0 31%, transparent 32%),
+    radial-gradient(ellipse at 82% 100%, rgba(255,255,255,.26) 0 29%, transparent 30%);
+  pointer-events:none;
+  z-index:-1;
 }
