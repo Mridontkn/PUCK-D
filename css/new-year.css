@@ -1,0 +1,82 @@
+html.theme-new-year{
+  --accent:#F2C14E;
+  --accent-2:#FFE08A;
+  --accent-rgb:242,193,78;
+  --accent-2-rgb:255,224,138;
+}
+
+html.theme-new-year body{
+  background:
+    radial-gradient(1000px 460px at 88% -8%, rgba(var(--accent-rgb),.1), transparent 62%),
+    radial-gradient(850px 540px at -12% 38%, rgba(80,125,190,.08), transparent 60%),
+    var(--ink);
+}
+
+html.theme-new-year .wordmark .apostrophe{ color:var(--accent); }
+html.theme-new-year #navbar > header{
+  background:
+    linear-gradient(110deg, rgba(242,193,78,.08), transparent 34%),
+    linear-gradient(180deg, rgba(19,25,34,.98) 0%, rgba(15,20,28,.97) 100%);
+}
+html.theme-new-year #navbar > header::before,
+html.theme-new-year #navbar > header::after{ opacity:.24; }
+html.theme-new-year #navbar .subscribe-btn:hover{ background-position:0 0; color:var(--ink); }
+html.theme-new-year .reading-progress{ background:linear-gradient(90deg, var(--accent), #8DD8FF); }
+
+#navbar .new-year-countdown[hidden]{ display:none; }
+#navbar .new-year-countdown:not([hidden]){
+  display:block;
+  position:relative;
+  z-index:1;
+  background:linear-gradient(90deg, #1B2028, #292313 52%, #1B2028);
+  border-bottom:1px solid rgba(242,193,78,.38);
+  color:#FFE8A6;
+}
+.new-year-countdown-inner{
+  min-height:42px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(12px, 3vw, 36px);
+  font-family:'IBM Plex Mono',monospace;
+  text-transform:uppercase;
+}
+.new-year-countdown-label,
+.new-year-countdown-target{
+  color:#F2C14E;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.12em;
+  white-space:nowrap;
+}
+.new-year-countdown-target b{ color:#FFF4D4; }
+.new-year-countdown-clock{
+  display:flex;
+  align-items:center;
+  gap:clamp(8px, 2vw, 22px);
+}
+.new-year-countdown-clock > span{
+  display:flex;
+  align-items:baseline;
+  gap:4px;
+}
+.new-year-countdown-clock b{
+  color:#FFF8E6;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  line-height:1;
+}
+.new-year-countdown-clock small{
+  color:#BDB29A;
+  font-size:8px;
+  letter-spacing:.08em;
+}
+
+@media (max-width:560px){
+  .new-year-countdown-inner{ min-height:38px; gap:12px; }
+  .new-year-countdown-label{ display:none; }
+  .new-year-countdown-clock{ gap:10px; }
+  .new-year-countdown-clock b{ font-size:13px; }
+  .new-year-countdown-clock small{ font-size:7px; }
+  .new-year-countdown-target{ font-size:8px; }
+}

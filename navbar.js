@@ -1,13 +1,48 @@
 /* ---------- seasonal theme ----------
-   "holiday" = Christmas colours + snow (css/holiday.css, js/snow.js).
-   Set to "" to switch back to the normal blue look.
-   Preview either look on any page with ?theme=holiday or ?theme=off. */
-const SITE_THEME = "holiday";
+   Christmas can be previewed with ?theme=holiday. The New Year theme runs
+   automatically in Eastern time from Dec 29 until midnight on Jan 1. */
+function easternDateParts(date = new Date()) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        year: "numeric",
+        month: "numeric",
+        day: "numeric"
+    }).formatToParts(date);
+    return parts.reduce((dateParts, part) => {
+        if (part.type !== "literal") dateParts[part.type] = Number(part.value);
+        return dateParts;
+    }, {});
+}
+
+function nextNewYearTarget(date = new Date()) {
+    return Date.UTC(easternDateParts(date).year + 1, 0, 1, 5);
+}
+
+function automaticNewYearTarget(date = new Date()) {
+    const parts = easternDateParts(date);
+    if (parts.month !== 12 || parts.day < 29) return null;
+    return Date.UTC(parts.year + 1, 0, 1, 5);
+}
+
+const AUTO_NEW_YEAR_TARGET = automaticNewYearTarget();
+const SITE_THEME = AUTO_NEW_YEAR_TARGET ? "new-year" : "";
 
 (function applySiteTheme() {
     const asked = new URLSearchParams(location.search).get("theme");
-    const theme = asked === "off" ? "" : (asked === "holiday" ? "holiday" : SITE_THEME);
+    const theme = asked === "off" ? ""
+        : asked === "holiday" ? "holiday"
+        : asked === "new-year" ? "new-year"
+        : SITE_THEME;
     window.PUCKD_THEME = theme;
+    if (theme === "new-year") {
+        window.PUCKD_NEW_YEAR_TARGET = AUTO_NEW_YEAR_TARGET || nextNewYearTarget();
+        document.documentElement.classList.add("theme-new-year");
+        const css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "css/new-year.css";
+        document.head.appendChild(css);
+        return;
+    }
     if (theme !== "holiday") return;
     document.documentElement.classList.add("theme-holiday");
     // Browser-tab icon (favicon) and home-screen icon
@@ -57,6 +92,52 @@ function decorateHoliday() {
     }
 }
 
+function initNewYearCountdown() {
+    if (window.PUCKD_THEME !== "new-year") return;
+
+    const countdown = document.getElementById("newYearCountdown");
+    const target = window.PUCKD_NEW_YEAR_TARGET;
+    const units = ["days", "hours", "minutes", "seconds"];
+    const displays = units.reduce((result, unit) => {
+        result[unit] = document.getElementById("newYear" + unit[0].toUpperCase() + unit.slice(1));
+        return result;
+    }, {});
+    const yearDisplay = document.getElementById("newYearYear");
+
+    if (!countdown || !target || !yearDisplay || units.some(unit => !displays[unit])) {
+        console.error("New Year countdown markup is incomplete");
+        return;
+    }
+
+    yearDisplay.textContent = new Date(target).getUTCFullYear();
+    countdown.hidden = false;
+
+    let timer;
+    function updateCountdown() {
+        const remaining = target - Date.now();
+        if (remaining <= 0) {
+            window.clearInterval(timer);
+            countdown.hidden = true;
+            document.documentElement.classList.remove("theme-new-year");
+            window.PUCKD_THEME = "";
+            return;
+        }
+
+        const values = [
+            Math.floor(remaining / 86400000),
+            Math.floor((remaining % 86400000) / 3600000),
+            Math.floor((remaining % 3600000) / 60000),
+            Math.floor((remaining % 60000) / 1000)
+        ];
+        units.forEach((unit, index) => {
+            displays[unit].textContent = String(values[index]).padStart(2, "0");
+        });
+    }
+
+    updateCountdown();
+    if (target > Date.now()) timer = window.setInterval(updateCountdown, 1000);
+}
+
 async function loadComponent(id, file) {
     const response = await fetch(file);
 
@@ -71,6 +152,7 @@ async function loadComponent(id, file) {
 
     await loadComponent("ticker", "ticker.html");
     await loadComponent("navbar", "navbar.html");
+    initNewYearCountdown();
     await loadComponent("footer", "footer.html");
     decorateHoliday();
 
