@@ -1,7 +1,5 @@
 /* Shared helpers used on every public page (homepage logic lives in home.js). */
 
-let TICKER = [];
-var _tickerActive = false;
 // `var` so other scripts (articles.js, home.js) can share loaded articles via window.articles.
 var articles = [];
 
@@ -113,54 +111,6 @@ async function loadRecentNews() {
             month: 'long', day: 'numeric', year: 'numeric'
         }).toUpperCase()
     }));
-}
-
-/* ---------- ticker ---------- */
-
-function renderTickerUI(track, items) {
-    if (!track || !items.length || _tickerActive) return;
-    _tickerActive = true;
-    let idx = 0;
-    track.innerHTML = '<span class="ticker-label"><i class="live-dot" aria-hidden="true"></i>Latest</span>'
-        + '<span class="ticker-item" aria-live="polite">' + escapeHtml(items[0]) + '</span>'
-        + '<span class="ticker-count">1/' + items.length + '</span>';
-    if (items.length < 2) return;
-
-    setInterval(function () {
-        const item = track.querySelector('.ticker-item');
-        const count = track.querySelector('.ticker-count');
-        if (!item || document.hidden) return;
-
-        // Slide current item out to the left, then bring the next in from the right.
-        item.classList.add('ticker-out');
-        setTimeout(function () {
-            idx = (idx + 1) % items.length;
-            item.textContent = items[idx];
-            if (count) count.textContent = (idx + 1) + '/' + items.length;
-            item.classList.remove('ticker-out');
-            item.classList.add('ticker-in');
-            void item.offsetWidth; // commit the start position before animating back
-            item.classList.remove('ticker-in');
-        }, 350);
-    }, 5000);
-}
-
-async function loadTicker() {
-    const { data, error } = await db
-        .from('ticker')
-        .select('*')
-        .order('display_order', { ascending: true });
-
-    if (error) {
-        console.error('Failed to load ticker', error);
-        return [];
-    }
-    return (data || []).map(row => row.text);
-}
-
-async function initTicker() {
-    TICKER = await loadTicker();
-    renderTickerUI(document.getElementById('tickerTrack'), TICKER);
 }
 
 /* ---------- search ---------- */

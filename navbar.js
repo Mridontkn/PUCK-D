@@ -150,7 +150,6 @@ async function loadComponent(id, file) {
 }
 (async () => {
 
-    await loadComponent("ticker", "ticker.html");
     await loadComponent("navbar", "navbar.html");
     initNewYearCountdown();
     await loadComponent("footer", "footer.html");
@@ -172,11 +171,6 @@ async function loadComponent(id, file) {
             match.setAttribute("aria-current", "page");
         }
     });
-
-    // Load ticker on every page
-    if (typeof initTicker === "function") {
-        await initTicker();
-    }
 
     // Initialize search
     if (typeof initSearch === "function") {

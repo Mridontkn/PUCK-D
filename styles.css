@@ -71,66 +71,6 @@ button, input, textarea, select{font-family:inherit;}
   background:var(--ink-raised);
 }
 
-/* ---------- ticker ---------- */
-.ticker-bar{
-  background:var(--ink-raised);
-  height:36px;
-  display:flex;
-  align-items:center;
-  padding:0 32px;
-  overflow:hidden;
-  gap:0;
-}
-.ticker-track{
-  display:flex;
-  align-items:center;
-  width:100%;
-  gap:0;
-}
-.ticker-label{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:10px;
-  font-weight:700;
-  letter-spacing:.14em;
-  text-transform:uppercase;
-  color:var(--ink);
-  background:var(--accent);
-  padding:3px 10px;
-  margin-right:20px;
-  flex-shrink:0;
-  line-height:1.4;
-}
-.ticker-item{
-  font-family:'IBM Plex Mono',monospace;
-  font-size:12px;
-  color:var(--ice);
-  font-weight:500;
-  letter-spacing:.02em;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  transition:opacity .4s ease, transform .4s ease;
-  opacity:1;
-  transform:translateY(0);
-}
-.ticker-item.ticker-out{
-  opacity:0;
-  transform:translateX(-16px);
-}
-.ticker-item.ticker-in{
-  opacity:0;
-  transform:translateX(16px);
-  transition:none;
-}
-.ticker-count{
-  margin-left:auto;
-  font-family:'IBM Plex Mono',monospace;
-  font-size:10px;
-  color:var(--slate);
-  flex-shrink:0;
-  padding-left:16px;
-}
-
 /* ---------- header ---------- */
 #navbar > header{
   position:sticky; top:0; z-index:50;
@@ -507,8 +447,6 @@ footer{padding:56px 0 36px;}
   .admin-panel{width:100%;}
   .field-row{grid-template-columns:1fr;}
 }
-@media (prefers-reduced-motion: reduce){ .ticker-track{animation:none;} }
-
 .ql-toolbar {
     background: var(--ink-raised);
     border: 1px solid var(--line) !important;
@@ -2377,8 +2315,6 @@ body.home .newsletter .wrap{
   position:relative; top:-1px;
   animation:pulse 1.8s ease-out infinite;
 }
-.ticker-label .live-dot{ background:var(--ink); animation:none; opacity:.85; }
-
 /* ---------- search polish ---------- */
 .search-result mark{ background:rgba(var(--accent-rgb),.22); color:var(--accent-2); padding:0 1px; }
 .search-result.active{ background:var(--ink-raised-2); box-shadow:inset 3px 0 0 var(--accent); }
