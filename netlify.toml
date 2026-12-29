@@ -7,3 +7,7 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+[[edge_functions]]
+  function = "article-meta"
+  path = "/article.html"
